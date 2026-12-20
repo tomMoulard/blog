@@ -1203,11 +1203,13 @@ a.symbol:hover {
         margin: 0 0 3rem;
     }
 
-    .post-article:hover {
-        transform: translateY(-1rem);
+    .post-article {
+        z-index: var(--stack, auto);
+        box-shadow: 1rem 0 1rem #424242;
     }
 
-    .post-article:hover~.post-article {
-        transform: translateX(130px);
+    .post-article:hover {
+        transform: translateY(-1rem);
+        z-index: 100000;
     }
 }

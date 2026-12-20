@@ -1,8 +1,10 @@
 <section id="post-list">
-    {{ range where .Paginator.Pages "Params.hidden" "ne" "true" }}
+    {{ $pages := where .Paginator.Pages "Params.hidden" "ne" "true" }}
+    {{ range $i, $page := $pages }}
     {{ $url := replace .Permalink .Site.BaseURL "" }}
     {{ if ne $url "about/" }}
-    <article class="post-article">
+    <!-- The newest post comes first, so it gets the highest stack order. -->
+    <article class="post-article" style="--stack: {{ sub (len $pages) $i }}">
         <a href="{{ .Permalink }}">
         <aside class="dates">{{ .Date.Format "2 Jan" }}</aside>
             {{ .Title }}

@@ -1208,8 +1208,23 @@ a.symbol:hover {
         box-shadow: 1rem 0 1rem #424242;
     }
 
+    /* The newer card covers the left side of the hovered card. Slide the
+       hovered card and every older card to the right to uncover it. */
     .post-article:hover {
+        transform: translate(130px, -1rem);
+    }
+
+    .post-article:hover~.post-article {
+        transform: translateX(130px);
+    }
+
+    /* Nothing covers the first card, so it only rises. If it slid away,
+       the pointer would leave it and the hover would flicker. */
+    .post-article:first-child:hover {
         transform: translateY(-1rem);
-        z-index: 100000;
+    }
+
+    .post-article:first-child:hover~.post-article {
+        transform: none;
     }
 }

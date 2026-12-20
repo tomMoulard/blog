@@ -26,7 +26,7 @@ ENV HUGO_BIND="0.0.0.0" \
 CMD /hugo/hugo server -D \
 	--disableFastRender \
 	--bind 0.0.0.0 \
-	--baseURL http://0.0.0.0 \
+	--baseURL http://localhost:1313/ \
 	--noHTTPCache \
 	--templateMetrics \
 	--ignoreCache

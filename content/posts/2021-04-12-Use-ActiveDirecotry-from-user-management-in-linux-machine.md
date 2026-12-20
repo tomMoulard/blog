@@ -2,7 +2,7 @@
 title: "Use Active Direcotry from user management in linux machine"
 date: 2022-04-12T13:19:36+01:00
 author: Guillaume Moulard
-url: /ADLinux
+url: /adlinux
 draft: false
 type: post
 tags:

@@ -2,7 +2,7 @@
 title: "sysadmin function bakup"
 date: 2020-03-12T10:19:36+01:00
 author: Guillaume Moulard
-url: /sysadminFunctionBackup
+url: /sysadminfunctionbackup
 draft: false
 type: post
 tags:

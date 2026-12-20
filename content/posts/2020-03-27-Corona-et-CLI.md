@@ -2,7 +2,7 @@
 title: "Corona et CLI"
 date: 2020-03-27T12:22:48+01:00
 author: Tom Moulard
-url: /coronoa-and-CLI
+url: /coronoa-and-cli
 draft: false
 type: post
 tags:

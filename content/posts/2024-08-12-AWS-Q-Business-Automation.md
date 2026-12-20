@@ -2,7 +2,7 @@
 title: "Amazon Q Business Automation"
 date: 2024-08-12T13:00:00+01:00
 author: Guillaume Moulard
-url: /AWSQBusiness
+url: /awsqbusiness
 draft: false
 type: post
 tags:

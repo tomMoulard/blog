@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html {{ with .Site.LanguageCode }} lang="{{ . }}" {{ end }}>
+<html {{ with .Site.Language.Locale }} lang="{{ . }}" {{ end }}>
 
 <head>
 <!-- Google Tag Manager -->
@@ -46,13 +46,13 @@
     <link rel="stylesheet" href="{{ .Site.BaseURL }}css/monosocialiconsfont.css">
     {{ end }}
     {{ if .Site.Params.enableRSS }}
-    <link href="{{ .Site.RSSLink }}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" />
+    <link href="{{ with .Site.Home.OutputFormats.Get "rss" }}{{ .Permalink }}{{ end }}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" />
     {{ end }}
     {{ range .Site.Params.customCSS }}
     <link rel="stylesheet" href="{{ $.Site.BaseURL }}{{ . }}">
     {{ end }}
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Summary }}{{ end }}">
+    <meta name="twitter:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ partial "short-summary.html" . }}{{ end }}">
     <meta name="twitter:title" content="{{ .Title }}{{ if .IsHome }} - {{ .Site.Params.Tagline }}{{ else }} - {{ .Site.Title }}{{ end }}">
     <meta name="twitter:site" content="@{{ .Site.Params.twitter }}">
     <meta name="twitter:creator" content="@{{ .Site.Params.twitter }}">
@@ -61,7 +61,7 @@
     <meta property="og:locale" content="fr">
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}site web{{ end }}">
     <meta property="og:title" content="{{ .Title }}{{ if .IsHome }} - {{ .Site.Params.Tagline }}{{ else }} - {{ .Site.Title }}{{ end }}">
-    <meta property="og:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Summary }}{{ end }}">
+    <meta property="og:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ partial "short-summary.html" . }}{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
     {{ if .Params.meta_image }}

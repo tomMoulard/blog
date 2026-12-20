@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 env:
-  HUGO_VERSION: '0.78.2'
+  HUGO_VERSION: '0.172.4'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -40,12 +40,10 @@ jobs:
         with:
           path: ${{ runner.temp }}/hugo.deb
           key: ${{ runner.os }}-build-hugo-${{ env.HUGO_VERSION }}
-          restore-keys: ${{ runner.os }}-build-hugo-
 
       - name: Install Hugo CLI
         run: |
-          # wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb # new hugo version
-          [ -f ${{ runner.temp }}/hugo.deb ] || wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_Linux-64bit.deb
+          [ -f ${{ runner.temp }}/hugo.deb ] || wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
       - uses: actions/checkout@v4

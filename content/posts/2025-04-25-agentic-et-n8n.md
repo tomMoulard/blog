@@ -2,7 +2,7 @@
 title: "Agentic et N8N : Quand les IA prennent leur envol !"
 date: 2025-04-12T13:00:00+01:00
 author: Guillaume Moulard
-url: /N8N-Agentic
+url: /n8n-agentic
 draft: false
 type: post
 tags: ["IA", "Agentic", "N8N", "Bedrock", "GPT", "Ollama"]

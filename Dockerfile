@@ -1,11 +1,21 @@
-FROM golang:1.15.3
+FROM debian:stable-slim
 
-WORKDIR /go/hugo
+ARG HUGO_VERSION=0.172.4
+# Docker BuildKit sets TARGETARCH (amd64 or arm64) to match the host.
+ARG TARGETARCH
+
+# Hugo reads the git history because config.toml sets enableGitInfo.
+RUN apt-get update && \
+	apt-get install -y --no-install-recommends ca-certificates git && \
+	rm -rf /var/lib/apt/lists/*
+
+ADD https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-${TARGETARCH}.tar.gz /tmp/hugo.tar.gz
 
 RUN mkdir -p /hugo && \
-	cd /hugo && \
-	wget https://github.com/gohugoio/hugo/releases/download/v0.78.2/hugo_0.78.2_Linux-64bit.tar.gz && \
-	tar -xvf hugo_0.78.2_Linux-64bit.tar.gz
+	tar -xzf /tmp/hugo.tar.gz -C /hugo && \
+	rm /tmp/hugo.tar.gz
+
+WORKDIR /go/hugo
 
 USER 1000
 

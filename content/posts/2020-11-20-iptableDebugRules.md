@@ -2,7 +2,7 @@
 title: "iptable : Comment debug iptables ?"
 date: 2020-11-20T13:19:36+01:00
 author: Guillaume Moulard
-url: /iptablesDebug
+url: /iptablesdebug
 draft: false
 type: post
 tags:

@@ -54,7 +54,7 @@
                         {{ .Date.Format "2 Jan 2006" }}
                     </time>
                     <br>
-                    <small>{{ .Summary | plainify | htmlUnescape }}</small>
+                    <small>{{ partial "short-summary.html" . }}</small>
                 </li>
                 {{ end }}
             </ul>

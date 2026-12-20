@@ -2,7 +2,7 @@
 title: "Sécurisation SSH : Utilisation de certificat à la place des Clés."
 date: 2020-03-09T13:19:36+01:00
 author: Guillaume Moulard
-url: /SSH-Certificat
+url: /ssh-certificat
 draft: false
 type: post
 tags:

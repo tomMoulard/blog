@@ -1,0 +1,11 @@
+{{- /*
+  Return the post summary as plain text, cut the way Hugo 0.78 did it:
+  the first 10 words (summaryLength in config.toml), then up to the first ., ! or ?
+  Hugo 0.134 and later keep whole paragraphs, which overflow the cards.
+*/ -}}
+{{- $text := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $pattern := `^(?:\S+ ){10}.*?[.!?]` -}}
+{{- with findRE $pattern $text 1 -}}
+  {{- $text = index . 0 | strings.TrimSpace -}}
+{{- end -}}
+{{- return $text -}}

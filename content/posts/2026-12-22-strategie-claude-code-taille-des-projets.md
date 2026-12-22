@@ -1,5 +1,5 @@
 ---
-title: "Ma stratégie Claude Code : tout est une question de taille de projet"
+title: "Ma stratégie Claude Code : tout est une question de taille"
 author: Guillaume Moulard
 categories: ["AI", "Developer Tools", "Automation"]
 date: 2026-12-22T00:00:00.000+02:00
@@ -9,7 +9,7 @@ type: "post"
 url: "/posts/strategie-claude-code-taille-des-projets"
 ---
 
-# Ma stratégie Claude Code : tout est une question de taille de projet
+# Ma stratégie Claude Code : tout est une question de taille
 
 Teaser : la méthode qui fait gagner un facteur 40 sur un petit projet vous fait perdre du temps sur un gros, et inversement. Voici comment la mienne a changé en cinq semaines.
 

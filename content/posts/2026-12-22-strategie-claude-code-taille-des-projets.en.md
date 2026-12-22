@@ -93,6 +93,59 @@ Every rule of this system comes from an incident:
 - **Forgotten versions.** What I call "continuous versioning": every commit that changes a deployed component also changes its version, in the same commit, without me asking.
 - **Work going in every direction.** I drop my ideas, unsorted, in an inbox file. Before working, the agent reads it, turns each request into an action or a question, then removes it from the file.
 
+## My TODO strategy
+
+The TODO is the heart of the system: it lets a session that knows nothing pick up the work. My rules come down to eight points.
+
+1. **One action = one line in `TODO.md`, one card in `item/`.** The line can be read at a glance: state, identifier, title, specification section and "Depends on". All the detail (objective, scope, acceptance criteria, expected tests, report) is in the card. An agent reads only the cards of the actions it handles, never the whole TODO.
+2. **Verifiable acceptance criteria.** An action without criteria cannot be declared finished. A card is never deleted, even after an action is abandoned.
+3. **Five states, one of them for the human.** `[ ]` to do, `[!]` blocked (with the reason), `[~]` in progress, `[?]` to be validated by a person, `[x]` done and validated. Golden rule: never tick `[x]` without having observed every criterion.
+4. **Tests first, human check afterwards.** When all automatic checks pass, the action moves to `[?]` and its line goes to `Todo-a-valider.md` ("to validate"). It moves to `[x]` in `Todo-done.md` only after my own check, on a real device.
+5. **Batches.** A `LOT-n` batch groups 2 to 8 coherent actions (same files, same subject) that the agent can carry out in one go. An action belongs to a single batch, and a batch depends only on earlier batches. Then I simply ask: "Do LOT-3 with the todo agent".
+6. **An inbox.** I write my loose ideas in `Todo-ithem-for-todo.md`. Before working, the agent turns each line into an action or a question, then removes it from the file. The file is empty at the end of the work.
+7. **One commit per action, TODO included.** The TODO and the card change in the same commit as the work. The Git history therefore tells the story of progress.
+8. **Three files, three views.** `TODO.md` for what remains, `Todo-a-valider.md` for what waits for my check, `Todo-done.md` for history. The TODO stays short, so it is cheap to reread.
+
+A line looks like this:
+
+```markdown
+- [ ] **[TODO-6may26-22:12-583](item/TODO-6may26-22h12-583.md)**: <action> (<specification section>). Depends on: TODO-6may26-20:00-101.
+```
+
+## My naming rules
+
+A well-chosen name costs zero tokens and prevents mistakes. My rules:
+
+**Identifiers**
+
+| Object | Form | Example |
+|---|---|---|
+| Business rule | `RG-<DOMAIN>-<nn>` | `RG-NAV-05` |
+| Test scenario | `TS-<DOMAIN>-<nn>` | `TS-SOS-03` |
+| Open question | `Q-<timestamp>` | `Q-21dec26-08:57-47` |
+| Decision | `D-<timestamp>` | `D-19dec26-16:31-810` |
+| TODO action | `TODO-<timestamp>` | `TODO-6may26-22:12-583` |
+| Batch | `LOT-n` | `LOT-3` |
+
+- **Timestamp:** `<day><month><year>-<hour:minute>-<random>`, with the day without a leading zero, the month as three lowercase English letters, the year on two digits, the time in UTC and a random number from 0 to 999. It is taken at creation time with a command, never by hand. It replaces "the next number", which created conflicts between agents working in parallel.
+- **Never renumbered, never reused.** Old identifiers (`D-453`, `TODO-4.88`) stay as they are, without conversion. An abandoned rule is struck through with a pointer to the decision, a decision is never edited after the fact, and an abandoned action is ticked with the reason.
+- **A lowercase HTML anchor** where the identifier is defined (`<a id="rg-nav-05"></a>`), for links between files.
+- **One piece of information, one place:** a rule is written once, other documents cite it by its identifier.
+- **Across repositories,** the `NL-` prefix to cite a NautiLink rule (`NL-RG-PAR-15`).
+
+**Files**
+
+- Lowercase, no accents or spaces, with a numeric prefix for reading order (`02-regles-metier.md`). The exceptions are known: `TODO.md`, `Todo-done.md` and `Todo-ithem-for-todo.md`.
+- A card's name reuses the identifier, with `h` in place of `:` (`TODO-6may26-22h12-583.md`), because `:` is forbidden on Windows.
+
+**Vocabulary**
+
+- A glossary is the reference: if a word is not in it, it is added there before use. In NautiLink, *friend* replaced *follower* and *SOS contact*.
+- Interface labels are written between quotation marks, as displayed: "Start navigation".
+- Each component (server, app, site) has its own version number, and the version changes in the commit that changes the component.
+
+The goal of these rules is that an agent arriving with no memory can find any piece of information with a text search, and that no decision is lost.
+
 ## Several projects sharing a server: Roadlink
 
 [Roadlink](https://github.com/gmoulard/roadlink) is a second application that reuses NautiLink's server. This is a new situation: **one project depends on another's specification**.

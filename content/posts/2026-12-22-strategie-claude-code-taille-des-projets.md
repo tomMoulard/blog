@@ -93,6 +93,59 @@ Chaque règle de ce système vient d'un incident :
 - **Des versions oubliées.** Ce que j'appelle la « version continue » : tout commit qui change un composant déployé change aussi sa version, dans le même commit, sans que je le demande.
 - **Du travail qui part dans tous les sens.** Je dépose mes idées en vrac dans un fichier de boîte de réception. Avant de travailler, l'agent le lit, transforme chaque demande en action ou en question, puis la retire du fichier.
 
+## Ma stratégie de TODO
+
+Le TODO est le cœur du système : c'est lui qui permet à une session qui ne sait rien de reprendre le travail. Mes règles tiennent en huit points.
+
+1. **Une action = une ligne dans `TODO.md`, une fiche dans `item/`.** La ligne se lit d'un coup d'œil : état, identifiant, intitulé, section de la spécification et « Dépend de ». Tout le détail (objectif, périmètre, critères d'acceptation, tests attendus, compte rendu) est dans la fiche. Un agent ne lit que les fiches des actions qu'il traite, jamais le TODO entier.
+2. **Des critères d'acceptation vérifiables.** Une action sans critère ne peut pas être déclarée terminée. Une fiche ne se supprime jamais, même après abandon.
+3. **Cinq états, dont un pour l'humain.** `[ ]` à faire, `[!]` bloqué (avec la raison), `[~]` en cours, `[?]` à valider par une personne, `[x]` réalisé et validé. Règle d'or : on ne coche jamais `[x]` sans avoir constaté chaque critère.
+4. **Les tests d'abord, le constat humain ensuite.** Quand toutes les vérifications automatiques sont passées, l'action passe en `[?]` et sa ligne part dans `Todo-a-valider.md`. Elle ne passe en `[x]` dans `Todo-done.md` qu'après mon constat, sur un vrai appareil.
+5. **Des lots.** Un lot `LOT-n` regroupe 2 à 8 actions cohérentes (mêmes fichiers, même sujet), réalisables d'un seul tenant par l'agent. Une action appartient à un seul lot, et un lot ne dépend que de lots précédents. Je demande ensuite simplement : « Réalise LOT-3 avec l'agent todo ».
+6. **Une boîte de réception.** Je note mes idées en vrac dans `Todo-ithem-for-todo.md`. Avant de travailler, l'agent transforme chaque ligne en action ou en question, puis la retire du fichier. Le fichier est vide en fin de travail.
+7. **Un commit par action, TODO compris.** Le TODO et la fiche changent dans le même commit que le travail. L'historique Git raconte donc l'avancement.
+8. **Trois fichiers, trois vues.** `TODO.md` pour ce qui reste, `Todo-a-valider.md` pour ce qui attend mon constat, `Todo-done.md` pour l'historique. Le TODO reste court, donc peu coûteux à relire.
+
+Une ligne ressemble à ceci :
+
+```markdown
+- [ ] **[TODO-6may26-22:12-583](item/TODO-6may26-22h12-583.md)**: <action> (<section de la spécification>). Dépend de : TODO-6may26-20:00-101.
+```
+
+## Mes règles de nommage
+
+Un nom bien choisi coûte zéro jeton et évite des erreurs. Mes règles :
+
+**Les identifiants**
+
+| Objet | Forme | Exemple |
+|---|---|---|
+| Règle métier | `RG-<DOMAINE>-<nn>` | `RG-NAV-05` |
+| Scénario de test | `TS-<DOMAINE>-<nn>` | `TS-SOS-03` |
+| Question ouverte | `Q-<horodatage>` | `Q-21dec26-08:57-47` |
+| Décision | `D-<horodatage>` | `D-19dec26-16:31-810` |
+| Action du TODO | `TODO-<horodatage>` | `TODO-6may26-22:12-583` |
+| Lot | `LOT-n` | `LOT-3` |
+
+- **Horodatage :** `<jour><mois><année>-<heure:minute>-<aléa>`, avec le jour sans zéro, le mois en trois lettres anglaises minuscules, l'année sur deux chiffres, l'heure en UTC et un aléa de 0 à 999. Il se prend à la création avec une commande, jamais à la main. Il remplace « le numéro suivant », qui créait des conflits entre agents en parallèle.
+- **Jamais renumérotés, jamais réutilisés.** Les anciens identifiants (`D-453`, `TODO-4.88`) restent tels quels, sans conversion. Une règle abandonnée est barrée avec un renvoi vers la décision, une décision n'est jamais modifiée après coup, et une action abandonnée est cochée avec la raison.
+- **Une ancre HTML en minuscules** à l'endroit où l'identifiant est défini (`<a id="rg-nav-05"></a>`), pour les liens entre fichiers.
+- **Une information, un seul endroit :** une règle est écrite une fois, les autres documents la citent par son identifiant.
+- **Entre dépôts,** le préfixe `NL-` pour citer une règle de NautiLink (`NL-RG-PAR-15`).
+
+**Les fichiers**
+
+- Minuscules, sans accents ni espaces, avec un préfixe numérique pour l'ordre de lecture (`02-regles-metier.md`). Les exceptions sont connues : `TODO.md`, `Todo-done.md` et `Todo-ithem-for-todo.md`.
+- Le nom d'une fiche reprend l'identifiant, avec `h` à la place de `:` (`TODO-6may26-22h12-583.md`), car le `:` est interdit sous Windows.
+
+**Le vocabulaire**
+
+- Un glossaire fait foi : si un mot n'y est pas, on l'y ajoute avant de l'employer. Chez NautiLink, *ami* a remplacé *suiveur* et *contact SOS*.
+- Les libellés d'interface sont écrits entre guillemets français, tels qu'affichés : « Démarrer navigation ».
+- Les versions ont chacune leur numéro par composant (serveur, application, site), et la version change dans le commit qui change le composant.
+
+Le but de ces règles est qu'un agent qui arrive sans mémoire puisse retrouver n'importe quelle information avec une recherche de texte, et qu'aucune décision ne se perde.
+
 ## Plusieurs projets qui partagent un serveur : Roadlink
 
 [Roadlink](https://github.com/gmoulard/roadlink) est une seconde application, qui réutilise le serveur de NautiLink. C'est un nouveau cas de figure : **un projet dépend de la spécification d'un autre**.

@@ -41,7 +41,7 @@ Ce que ça donne de moins bien : à force d'y ajouter des règles, le `CLAUDE.md
 
 ## Projet moyen : pi-appliance, ajouter un plan
 
-[pi-appliance](https://www.pi-appliance.com/), qui transforme un Raspberry Pi en petit serveur personnel, est plus grand : environ 70 000 lignes de Go et 20 000 de JavaScript, du système, du réseau, de la sécurité, du matériel. Un fichier de contexte ne suffit plus. Il faut un **plan**.
+[pi-appliance](https://github.com/gmoulard/pi-appliance) ([site](https://www.pi-appliance.com/)), qui transforme un Raspberry Pi en petit serveur personnel, est plus grand : environ 70 000 lignes de Go et 20 000 de JavaScript, du système, du réseau, de la sécurité, du matériel. Un fichier de contexte ne suffit plus. Il faut un **plan**.
 
 C'est là que naît la méthode de mon premier article : une `specification.md`, des questions posées par l'IA pour combler les trous, puis un `TODO.md` découpé par thèmes et par ordre de construction, chaque ligne ayant un identifiant. Claude ne reçoit plus « fais le projet », mais « fais cette ligne, qui réalise cette section de la spécification ».
 
@@ -51,7 +51,7 @@ Ce que ça coûte : la spécification doit rester vraie. Dès que le code avance
 
 ## Gros projet : NautiLink, il faut un système
 
-NautiLink est un autre ordre de grandeur : une application mobile (Android et iPhone), une application web, un serveur, un site de présentation, et une spécification complète. En lignes brutes, tests compris : plus de 50 000 de Go pour le serveur, plus de 60 000 de Dart pour l'application, et environ 18 000 lignes de Markdown de documentation.
+[NautiLink](https://github.com/gmoulard/nautilink) est un autre ordre de grandeur : une application mobile (Android et iPhone), une application web, un serveur, un site de présentation, et une spécification complète. En lignes brutes, tests compris : plus de 50 000 de Go pour le serveur, plus de 60 000 de Dart pour l'application, et environ 18 000 lignes de Markdown de documentation.
 
 À cette taille, ce qui casse n'est plus le code, c'est **la cohérence entre tout ce qui entoure le code**. J'ai donc construit un système, par étapes.
 
@@ -81,6 +81,8 @@ Le principe est de **donner à chaque agent un petit contexte**, pas le projet e
 
 Les règles qui se répètent d'un projet à l'autre sont sorties des projets : style de code, synchronisation de la spécification, publication d'une version, déploiement, gestion du TODO, et un skill qui sert à demander des précisions plutôt que de deviner. Ils vivent dans un dépôt à part, [claude_skills](https://github.com/gmoulard/claude_skills), inclus comme sous-module dans chaque projet.
 
+Toute la méthode (TODO, lots, fiches, identifiants, agents, versions) est décrite dans une [note technique de gestion](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_fr.md).
+
 Chaque projet ne garde dans son `CLAUDE.md` que **ses paramètres propres** : où est le fichier de version, quelle commande lance les tests, quelle branche est la production. Les skills restent génériques.
 
 ### Les problèmes de passage à l'échelle, et comment je les ai réglés
@@ -97,7 +99,7 @@ Chaque règle de ce système vient d'un incident :
 
 La solution est dans la convention. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` (`NL-RG-PAR-15`). Dans l'ordre de priorité, les règles de NautiLink arrivent juste après celles de Roadlink. Et une consigne de sécurité : la branche principale de NautiLink met le serveur de production à jour, donc on y travaille sur une branche et on n'y fusionne jamais sans mon accord.
 
-Une documentation technique, publiée à part, est regénérée à chaque modification de la documentation de NautiLink.
+Une [documentation technique](https://github.com/gmoulard/NautiLink-techDoc), publiée à part, est regénérée à chaque modification de la documentation de NautiLink.
 
 ## Le tableau d'ensemble
 
@@ -139,3 +141,5 @@ La leçon la plus utile de ces cinq semaines est la suivante : **la bonne questi
 Ce n'est pas une progression qu'il faut suivre jusqu'au bout. C'est un curseur. Chaque couche que j'ai ajoutée avait une raison précise, et chaque couche coûte des jetons et du temps. Si votre projet ne souffre pas du problème qu'elle résout, ne l'installez pas.
 
 Je continue à adapter ma méthode. La prochaine étape est de faire le ménage, et peut-être de construire, comme dans le travail de pstack évoqué dans mon précédent article, un environnement où les agents peuvent vérifier eux-mêmes leur travail. Le vieux bonhomme n'a pas fini d'apprendre.
+
+Pour aller plus loin : les dépôts [Wikipedia2Book](https://github.com/gmoulard/wikipedia2book), [pi-appliance](https://github.com/gmoulard/pi-appliance), [NautiLink](https://github.com/gmoulard/nautilink), [Roadlink](https://github.com/gmoulard/roadlink) et [claude_skills](https://github.com/gmoulard/claude_skills) (les skills), et la [note technique de gestion](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_fr.md) décrit le système en détail.

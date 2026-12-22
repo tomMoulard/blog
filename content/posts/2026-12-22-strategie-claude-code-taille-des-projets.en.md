@@ -81,7 +81,7 @@ The principle is to **give each agent a small context**, not the whole project. 
 
 The rules that repeat from one project to the next were moved out of the projects: code style, specification synchronization, releasing a version, deployment, TODO management, and a skill used to ask for clarification instead of guessing. They live in a separate repository, [claude_skills](https://github.com/gmoulard/claude_skills), included as a submodule in each project.
 
-The whole method (TODO, batches, cards, identifiers, agents, versions) is described in a [management technical note](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_fr.md) (in French).
+The whole method (TODO, batches, cards, identifiers, agents, versions) is described in a [management technical note](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_en.md).
 
 Each project keeps in its `CLAUDE.md` only **its own parameters**: where the version file is, which command runs the tests, which branch is production. The skills stay generic.
 
@@ -195,4 +195,4 @@ It is not a progression you must follow to the end. It is a slider. Each layer I
 
 I keep adapting my method. The next step is to do some cleaning, and maybe to build, as in the pstack work mentioned in my previous article, an environment where agents can check their own work. The old-timer has not finished learning.
 
-For further reading, the repositories: [Wikipedia2Book](https://github.com/gmoulard/wikipedia2book), [pi-appliance](https://github.com/gmoulard/pi-appliance), [NautiLink](https://github.com/gmoulard/nautilink), [Roadlink](https://github.com/gmoulard/roadlink) and [claude_skills](https://github.com/gmoulard/claude_skills) (the skills). And for the system in detail, the [management technical note](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_fr.md) (in French).
+For further reading, the repositories: [Wikipedia2Book](https://github.com/gmoulard/wikipedia2book), [pi-appliance](https://github.com/gmoulard/pi-appliance), [NautiLink](https://github.com/gmoulard/nautilink), [Roadlink](https://github.com/gmoulard/roadlink) and [claude_skills](https://github.com/gmoulard/claude_skills) (the skills). And for the system in detail, the [management technical note](https://github.com/gmoulard/claude_skills/blob/main/docs/note-technique-gestion_en.md).

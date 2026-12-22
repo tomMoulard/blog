@@ -13,7 +13,7 @@ url: "/en/posts/claude-code-strategy-project-size"
 
 Teaser: the method that gives you a 40x gain on a small project wastes your time on a big one, and the other way round. Here is how mine changed in five weeks.
 
-A month ago I wrote [my old-timer's feedback on vibe coding](/posts/rex-vibe-coding-old-man) (in French). I described a five-step method: specification, questions, TODO, sub-tasks, tests. I thought it was stable.
+A month ago I wrote [my old-timer's feedback on vibe coding](/en/posts/rex-vibe-coding-old-man). I described a five-step method: specification, questions, TODO, sub-tasks, tests. I thought it was stable.
 
 It was not. Since then I have started two big projects, [NautiLink](https://github.com/gmoulard/nautilink) and [Roadlink](https://github.com/gmoulard/roadlink), and my method has been rewritten several times. Every rewrite had the same cause: **the project had grown, and what worked before no longer did.**
 
@@ -153,6 +153,23 @@ The goal of these rules is that an agent arriving with no memory can find any pi
 The solution is in the convention. A shared rule stays in NautiLink and is cited with the `NL-` prefix (`NL-RG-PAR-15`). In the order of priority, NautiLink's rules come right after Roadlink's. And one safety instruction: NautiLink's main branch updates the production server, so we work on a branch there and never merge without my approval.
 
 A [technical documentation](https://github.com/gmoulard/NautiLink-techDoc), published separately, is regenerated at every change to NautiLink's documentation.
+
+## I am not the only one building
+
+My method also has to adapt to a world where everyone is building. In [“We're all building sailing software now?”](https://www.blur.se/2026/12/19/vibe-coding-sailing-software/), published on 19 December 2026, the Swedish blog blur.se measures the wave in one specific field: sailing software.
+
+![New GitHub repositories per week: 12 in 2024, 91 between 5 October and 13 December 2026; about 8 times growth for sailing, 6 times for golf and motor racing](/img/vibe-coding-explosion-en.svg)
+
+- **About 91 new public GitHub repositories a week** were about sailing over the last ten weeks (909 repositories from 5 October to 13 December 2026), against about 12 a week in 2024: almost **eight times as many**.
+- Golf and motor racing grew almost as fast, **about six times**, over the same period: it is not specific to sailing.
+- On 1 June 2026, Strava said it had **241,000 developers** on its API, up from 185,000 a year earlier, and that applications to its developer program were up **448%** so far that year.
+- On the boat side, Signal K, the open server for boat data, had **752 plugins and web apps** on 15 December 2026, and 302 of them had a release in the last 90 days. The blog listed **1,425 tools** in a directory.
+
+These numbers should be read with care: they come from a keyword search in the GitHub API, and the author himself notes that the words also catch some repositories about other things.
+
+The author, who invests in software start-ups, draws a conclusion that I find right: when anyone can build the tool, **code is no longer what protects a product**. What is left is data, distribution, trust and liability, especially for software that can help steer a boat at night. AI writes the code, but not the support, the trust or the distribution.
+
+This matches what I see: writing code is no longer the hard part. NautiLink, my application for sailing at sea, is one drop in this wave, and that is why I spend so much time on rules, tests and field checks.
 
 ## The big picture
 

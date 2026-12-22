@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Explosion of public projects on GitHub</title>
+<desc id="d">New public sailing repositories per week: 12 ; 91. Growth over the last 10 weeks (multiple of the average 2024 week): Sailing 8, Golf 6, Motor racing 6.</desc>
+<rect width="760" height="400" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">Explosion of public projects on GitHub</text>
+<text x="20" y="64" font-size="14" fill="#444">New public sailing repositories per week</text>
+<text x="20" y="96" font-size="13" fill="#444">Average week 2024</text>
+<rect x="230" y="80" width="55" height="24" fill="#7fa8ee"/>
+<text x="293" y="98" font-size="14" font-weight="bold" fill="#222">12</text>
+<text x="20" y="136" font-size="13" fill="#444">5 Oct–13 Dec 2026 (average)</text>
+<rect x="230" y="120" width="420" height="24" fill="#0057e7"/>
+<text x="658" y="138" font-size="14" font-weight="bold" fill="#222">91</text>
+<text x="20" y="190" font-size="14" fill="#444">Growth over the last 10 weeks (multiple of the average 2024 week)</text>
+<text x="20" y="226" font-size="13" fill="#444">Sailing</text>
+<rect x="230" y="210" width="420" height="24" fill="#0057e7"/>
+<text x="658" y="228" font-size="14" font-weight="bold" fill="#222">≈ 8×</text>
+<text x="20" y="266" font-size="13" fill="#444">Golf</text>
+<rect x="230" y="250" width="315" height="24" fill="#7fa8ee"/>
+<text x="553" y="268" font-size="14" font-weight="bold" fill="#222">≈ 6×</text>
+<text x="20" y="306" font-size="13" fill="#444">Motor racing</text>
+<rect x="230" y="290" width="315" height="24" fill="#7fa8ee"/>
+<text x="553" y="308" font-size="14" font-weight="bold" fill="#222">≈ 6×</text>
+<text x="20" y="372" font-size="12" fill="#666">Source: blur.se, from the GitHub search API (18 Dec 2026). Approximate values.</text>
+</svg>

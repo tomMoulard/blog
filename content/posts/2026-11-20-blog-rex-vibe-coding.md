@@ -158,6 +158,23 @@ Ce qui m'intéresse dans ce retour d'expérience, ce n'est finalement pas le nom
 
 Et surtout, de constater que je peux désormais mener à bien des projets que j'aurais probablement laissés de côté auparavant, faute de temps ou de disponibilité. Le changement ne se mesure pas seulement à la vitesse à laquelle on écrit du code, mais aussi à tout ce que l'on devient capable de réaliser.
 
+## Je ne suis pas le seul : l'explosion des projets
+
+Ce que je vis à mon échelle se voit aussi dans les chiffres. Dans [« We're all building sailing software now? »](https://www.blur.se/2026/12/19/vibe-coding-sailing-software/), publié le 19 décembre 2026, le blog suédois blur.se mesure la vague dans un domaine précis : les logiciels de voile.
+
+![Nouveaux dépôts GitHub par semaine : 12 en 2024, 91 entre le 5 octobre et le 13 décembre 2026 ; croissance d'environ 8 fois pour la voile, 6 fois pour le golf et le sport automobile](/img/vibe-coding-explosion-fr.svg)
+
+- **Environ 91 nouveaux dépôts GitHub publics par semaine** parlaient de voile sur les dix dernières semaines (909 dépôts du 5 octobre au 13 décembre 2026), contre environ 12 par semaine en 2024 : presque **huit fois plus**.
+- Le golf et le sport automobile ont progressé presque autant, **environ six fois**, sur la même période : ce n'est donc pas propre à la voile.
+- Strava indiquait le 1er juin 2026 avoir **241 000 développeurs** sur son API, contre 185 000 un an plus tôt, et des demandes d'accès au programme développeurs en hausse de **448 %** depuis le début de l'année.
+- Côté bateau, Signal K, le serveur ouvert de données de bord, comptait **752 extensions et applications** au 15 décembre 2026, dont 302 avaient publié une version dans les 90 derniers jours. Le blog a recensé **1 425 outils** dans un annuaire.
+
+Il faut lire ces chiffres avec prudence : ils viennent d'une recherche par mots-clés dans l'API de GitHub, et l'auteur précise lui-même que ces mots attrapent aussi quelques dépôts qui parlent d'autre chose.
+
+L'auteur, qui est investisseur dans des start-ups logicielles, en tire une conclusion que je trouve juste : quand n'importe qui peut construire l'outil, **le code n'est plus ce qui protège un produit**. Il reste les données, la diffusion, la confiance et la responsabilité, surtout pour un logiciel qui peut aider à conduire un bateau de nuit. L'IA écrit le code, mais pas le support, ni la confiance, ni la distribution.
+
+Mon propre cas en fait partie : NautiLink, mon application pour la navigation en mer, est une goutte dans cette vague. C'est aussi pour cela que je passe autant de temps sur les règles, les tests et le constat sur le terrain : écrire du code n'est plus la partie difficile.
+
 ## Ma méthode aujourd'hui, en cinq étapes
 
 Avec Wikipedia2Book, puis avec mon projet suivant, [pi-appliance](https://www.pi-appliance.com/) (transformer un Raspberry Pi en petit serveur personnel, pour le grand public), j'ai fini par stabiliser une manière de faire. Elle tient en cinq étapes.

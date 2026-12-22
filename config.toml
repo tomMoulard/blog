@@ -1,5 +1,6 @@
 baseURL = "https://blog.moulard.org/"
-locale = "fr"
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false
 title = "Moulard's Blog"
 copyright = "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License."
 
@@ -41,7 +42,7 @@ linenos = true
 	twitterCardImage = ""
 
 	# Add custom assets with their paths relative to the static folder
-	customCSS = []
+	customCSS = ["css/lang-switcher.css"]
 	customJS  = []
 
 	# The variables below are optionally too and can be used to
@@ -103,3 +104,22 @@ linenos = true
     endLevel = 8
     ordered = false
     startLevel = 1
+
+[languages]
+  [languages.fr]
+    locale = "fr"
+    languageName = "Français"
+    weight = 1
+  [languages.en]
+    locale = "en"
+    languageName = "English"
+    weight = 2
+    title = "Moulard's Blog"
+    [languages.en.params]
+      description = "Blog of the Moulard family"
+      bio = "The whole Moulard family!"
+      subscribe = "Subscribe to the RSS feed"
+      archive = "Archive"
+      about = "About"
+      title404 = "Sorry"
+      subtitle404 = "We have not written an article about that yet"

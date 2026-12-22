@@ -1,0 +1,12 @@
+{{ if and .IsPage .IsTranslated }}
+<span class="lang-switcher" role="navigation" aria-label="Language">
+    {{ range .AllTranslations }}
+    {{ if eq .Language.Lang $.Language.Lang }}
+    <span class="lang-current" lang="{{ .Language.Lang }}" aria-current="true">{{ .Language.LanguageName }}</span>
+    {{ else }}
+    <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>
+    {{ end }}
+    {{ if ne .Language.Lang (index $.AllTranslations (sub (len $.AllTranslations) 1)).Language.Lang }}<span class="lang-sep"> / </span>{{ end }}
+    {{ end }}
+</span>
+{{ end }}

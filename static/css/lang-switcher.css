@@ -1,0 +1,14 @@
+nav.main-nav .lang-switcher {
+    font-size: 13px;
+    margin: 0 6px;
+    color: #999;
+}
+
+nav.main-nav .lang-switcher a {
+    padding: 8px 4px;
+}
+
+nav.main-nav .lang-switcher .lang-current {
+    font-weight: bold;
+    color: #333;
+}

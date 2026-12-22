@@ -1,0 +1,31 @@
+:root {
+    --blue: #0057e7;
+    --blue-dark: #003fb3;
+}
+
+a,
+#title,
+#post-list a:hover,
+#title:hover,
+p a,
+#post-body p>a,
+nav.main-nav a {
+    color: var(--blue);
+}
+
+a:hover,
+p a:hover,
+#post-body p>a:hover,
+nav.main-nav a:hover {
+    color: var(--blue-dark);
+}
+
+nav.main-nav a.cta {
+    background: var(--blue);
+    color: #fff;
+}
+
+nav.main-nav a.cta:hover {
+    background: var(--blue-dark);
+    color: #fff;
+}
